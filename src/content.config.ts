@@ -69,6 +69,7 @@ const settings = defineCollection({
     bannerLink: z.string().default(''),
     phone: z.string().default(''),
     emergencyPhone: z.string().default(''),
+    whatsapp: z.string().default(''),
     email: z.string().default(''),
     address: z.string().default(''),
   }),

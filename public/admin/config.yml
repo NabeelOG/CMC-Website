@@ -89,5 +89,6 @@ collections:
           - { label: Banner link, name: bannerLink, widget: string, required: false, hint: e.g. /locations }
           - { label: Main phone, name: phone, widget: string }
           - { label: Emergency phone, name: emergencyPhone, widget: string }
+          - { label: WhatsApp number, name: whatsapp, widget: string, hint: "International format, e.g. +91 62382 79728. Leave empty to use the main phone." }
           - { label: Email, name: email, widget: string }
           - { label: Address, name: address, widget: string }

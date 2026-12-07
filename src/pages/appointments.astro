@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 
@@ -7,82 +7,38 @@ const settingsEntry = await getEntry('settings', 'site');
 const settings = settingsEntry?.data;
 const tel = (phone: string) => phone.replace(/[^+\d]/g, '');
 
-const branches = (await getCollection('branches', ({ data }) => data.status === 'open'))
-  .sort((a, b) => a.data.order - b.data.order)
-  .map((branch) => branch.data);
-const services = (await getCollection('services'))
-  .sort((a, b) => a.data.order - b.data.order)
-  .map((service) => service.data);
+const waNumber = (settings?.whatsapp || settings?.phone || '').replace(/\D/g, '');
+const waText = encodeURIComponent(
+  "Hi CMC Polyclinics, I'd like to book an appointment.\nName: \nPreferred clinic: \nPreferred date/time: \nReason: "
+);
+const waLink = `https://wa.me/${waNumber}?text=${waText}`;
 ---
 
-<BaseLayout title="Book an appointment" description="Book a clinic visit, home care visit, teleconsultation or lab sample collection at CMC Polyclinics.">
+<BaseLayout title="Book an appointment" description="Book a clinic visit, home care visit, teleconsultation or lab sample collection at CMC Polyclinics on WhatsApp.">
   <PageHero
     eyebrow="Appointments"
     title="Book a visit"
-    lede="Send a request and our booking desk will call you back to confirm the time - usually within a couple of hours during clinic hours."
+    lede="Message us on WhatsApp and our booking desk will reply to confirm the time - usually within a couple of hours during clinic hours."
   />
 
   <section class="section">
     <div class="container split split--top">
-      <form class="form-card" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <div class="form-grid">
-          <div class="field">
-            <label for="name">Full name</label>
-            <input id="name" name="name" type="text" required autocomplete="name" />
-          </div>
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" required autocomplete="tel" />
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" />
-          </div>
-          <div class="field">
-            <label for="visit-type">Visit type</label>
-            <select id="visit-type" name="visit-type">
-              <option>In-clinic appointment</option>
-              <option>Home care visit</option>
-              <option>Teleconsultation</option>
-              <option>Lab sample collection</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="branch">Branch</label>
-            <select id="branch" name="branch">
-              {branches.map((branch) => <option>{branch.name}</option>)}
-            </select>
-          </div>
-          <div class="field">
-            <label for="service">Service</label>
-            <select id="service" name="service">
-              {services.map((service) => <option>{service.title}</option>)}
-            </select>
-          </div>
-          <div class="field">
-            <label for="date">Preferred date</label>
-            <input id="date" name="date" type="date" />
-          </div>
-          <div class="field">
-            <label for="time">Preferred time</label>
-            <select id="time" name="time">
-              <option>Morning (9 AM – 12 PM)</option>
-              <option>Afternoon (12 – 4 PM)</option>
-              <option>Evening (4 – 10 PM)</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="notes">Notes for the care team</label>
-            <textarea id="notes" name="notes" placeholder="Symptoms, home address for home care, or anything we should know."></textarea>
-          </div>
-        </div>
+      <div class="form-card">
+        <h2>Book on WhatsApp</h2>
+        <p>
+          Tap the button and WhatsApp opens with a ready-made message. Fill in your name,
+          preferred clinic and time, and send it.
+        </p>
         <div class="form-actions btn-row">
-          <button class="btn btn--primary" type="submit">Request appointment</button>
+          <a class="btn btn--primary" href={waLink} target="_blank" rel="noopener">
+            Open WhatsApp <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href={`tel:${tel(settings?.phone ?? '')}`}>Call instead</a>
         </div>
         <p class="form-note">
-          This is a request, not a confirmed booking. We call you back to confirm. For emergencies, use the 24-hour emergency line instead.
+          This is a request, not a confirmed booking. We reply to confirm. For emergencies, use the 24-hour emergency line instead.
         </p>
-      </form>
+      </div>
 
       <aside>
         <div class="card">
