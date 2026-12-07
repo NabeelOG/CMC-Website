@@ -1,7 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+
+const settingsEntry = await getEntry('settings', 'site');
+const settings = settingsEntry?.data;
+const tel = (phone: string) => phone.replace(/[^+\d]/g, '');
 
 const branches = (await getCollection('branches', ({ data }) => data.status === 'open'))
   .sort((a, b) => a.data.order - b.data.order)
@@ -83,7 +87,7 @@ const services = (await getCollection('services'))
       <aside>
         <div class="card">
           <h3>Prefer to call?</h3>
-          <p><a href="tel:+000000000000">+00 0000 000000</a></p>
+          <p><a href={`tel:${tel(settings?.phone ?? '')}`}>{settings?.phone}</a></p>
           <p>9 AM–10 PM daily</p>
         </div>
         <div class="card mt-2">
@@ -96,7 +100,7 @@ const services = (await getCollection('services'))
           </ul>
         </div>
         <div class="notice notice--coral mt-2">
-          <strong>Emergency?</strong> Call <a href="tel:+000000000111">+00 0000 000111</a> or go to the nearest hospital. Don't wait for an appointment.
+          <strong>Emergency?</strong> Call <a href={`tel:${tel(settings?.emergencyPhone ?? '')}`}>{settings?.emergencyPhone}</a> or go to the nearest hospital. Don't wait for an appointment.
         </div>
       </aside>
     </div>

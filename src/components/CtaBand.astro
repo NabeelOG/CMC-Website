@@ -1,4 +1,6 @@
 ---
+import { getEntry } from 'astro:content';
+
 interface Props {
   title?: string;
   text?: string;
@@ -8,6 +10,10 @@ const {
   title = 'Ready to see a doctor?',
   text = 'Book online in a minute, or walk in during clinic hours. Our team will confirm your appointment by phone.',
 } = Astro.props;
+
+const settingsEntry = await getEntry('settings', 'site');
+const settings = settingsEntry?.data;
+const tel = (settings?.phone ?? '').replace(/[^+\d]/g, '');
 ---
 
 <section class="section">
@@ -20,7 +26,7 @@ const {
       </div>
       <div class="btn-row">
         <a class="btn btn--light" href="/appointments">Book appointment</a>
-        <a class="btn btn--ghost" href="tel:+000000000000">Call us</a>
+        <a class="btn btn--ghost" href={`tel:${tel}`}>Call us</a>
       </div>
     </div>
   </div>

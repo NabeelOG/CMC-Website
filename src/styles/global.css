@@ -228,6 +228,75 @@ svg {
   text-decoration: none;
 }
 
+.announcement {
+  background: var(--coral);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.announcement .container {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  text-align: center;
+}
+
+.announcement a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.doctor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.doctor-card h3 {
+  margin: 0.4rem 0 0;
+}
+
+.doctor-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--teal-soft);
+  object-fit: cover;
+}
+
+.doctor-photo--initials {
+  display: grid;
+  place-items: center;
+  background: var(--teal-soft);
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.doctor-role {
+  margin: 0;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.doctor-branch {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.doctor-card .chip-row {
+  margin-top: 0.4rem;
+}
+
 a.chip:hover {
   border-color: var(--teal);
   color: var(--teal);

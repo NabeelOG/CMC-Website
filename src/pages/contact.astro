@@ -1,6 +1,11 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+
+const settingsEntry = await getEntry('settings', 'site');
+const settings = settingsEntry?.data;
+const tel = (phone: string) => phone.replace(/[^+\d]/g, '');
 ---
 
 <BaseLayout title="Contact" description="Contact CMC Polyclinics - phone numbers, email, branch hours and the contact form.">
@@ -15,22 +20,22 @@ import PageHero from '../components/PageHero.astro';
       <div class="grid grid--4">
         <article class="info-card">
           <h3>Reception</h3>
-          <p><a href="tel:+000000000000">+00 0000 000000</a></p>
+          <p><a href={`tel:${tel(settings?.phone ?? '')}`}>{settings?.phone}</a></p>
           <p>9 AM–10 PM daily</p>
         </article>
         <article class="info-card">
           <h3>Emergency line</h3>
-          <p><a href="tel:+000000000111">+00 0000 000111</a></p>
+          <p><a href={`tel:${tel(settings?.emergencyPhone ?? '')}`}>{settings?.emergencyPhone}</a></p>
           <p>24 hours · Chest pain, bleeding, breathing trouble</p>
         </article>
         <article class="info-card">
           <h3>Email</h3>
-          <p><a href="mailto:care@cmcpolyclinics.com">care@cmcpolyclinics.com</a></p>
+          <p><a href={`mailto:${settings?.email}`}>{settings?.email}</a></p>
           <p>Billing: <a href="mailto:billing@cmcpolyclinics.com">billing@cmcpolyclinics.com</a></p>
         </article>
         <article class="info-card">
           <h3>Main clinic</h3>
-          <p>CMC Maliyekkappady, Maliyekkappady</p>
+          <p>{settings?.address}</p>
           <p>Walk-ins welcome</p>
         </article>
       </div>

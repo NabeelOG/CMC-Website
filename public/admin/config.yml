@@ -62,3 +62,32 @@ collections:
       - { label: Summary, name: summary, widget: text }
       - { label: What we offer, name: points, widget: list, required: false }
       - { label: Order, name: order, widget: number, default: 0 }
+
+  - name: doctors
+    label: Doctors
+    label_singular: Doctor profile
+    folder: src/content/doctors
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Role, name: role, widget: string, hint: e.g. Family Physician }
+      - { label: Specialties, name: specialties, widget: list, required: false }
+      - { label: Branch, name: branch, widget: string, required: false }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: Order, name: order, widget: number, default: 0 }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Header banner & contact
+        file: src/content/settings/site.md
+        fields:
+          - { label: Show banner, name: bannerEnabled, widget: boolean, default: false }
+          - { label: Banner text, name: bannerText, widget: string, required: false }
+          - { label: Banner link, name: bannerLink, widget: string, required: false, hint: e.g. /locations }
+          - { label: Main phone, name: phone, widget: string }
+          - { label: Emergency phone, name: emergencyPhone, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: Address, name: address, widget: string }

@@ -49,4 +49,29 @@ const services = defineCollection({
   }),
 });
 
-export const collections = { blog, jobs, branches, services };
+const doctors = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/doctors' }),
+  schema: z.object({
+    name: z.string(),
+    role: z.string(),
+    specialties: z.array(z.string()).default([]),
+    branch: z.string().optional(),
+    photo: z.string().optional(),
+    order: z.number().default(0),
+  }),
+});
+
+const settings = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/settings' }),
+  schema: z.object({
+    bannerEnabled: z.boolean().default(false),
+    bannerText: z.string().default(''),
+    bannerLink: z.string().default(''),
+    phone: z.string().default(''),
+    emergencyPhone: z.string().default(''),
+    email: z.string().default(''),
+    address: z.string().default(''),
+  }),
+});
+
+export const collections = { blog, jobs, branches, services, doctors, settings };

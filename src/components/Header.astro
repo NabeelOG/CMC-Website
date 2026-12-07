@@ -1,7 +1,10 @@
 ---
+import { getEntry } from 'astro:content';
+
 const nav = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
+  { name: 'Doctors', href: '/doctors' },
   { name: 'Services', href: '/services' },
   { name: 'Laboratory', href: '/laboratory' },
   { name: 'Insurance', href: '/insurance' },
@@ -15,13 +18,33 @@ const nav = [
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+
+const settingsEntry = await getEntry('settings', 'site');
+const settings = settingsEntry?.data;
+const tel = (phone: string) => phone.replace(/[^+\d]/g, '');
 ---
 
 <header class="site-header">
+  {
+    settings?.bannerEnabled && settings.bannerText && (
+      <div class="announcement">
+        <div class="container">
+          {settings.bannerLink ? (
+            <a href={settings.bannerLink}>{settings.bannerText}</a>
+          ) : (
+            <span>{settings.bannerText}</span>
+          )}
+        </div>
+      </div>
+    )
+  }
   <div class="topbar">
     <div class="container">
       <span>Clinics 9 AM–10 PM daily · 24/7 at Maliyekkappady &amp; Kangarappady</span>
-      <span>Emergency line <a href="tel:+000000000111">+00 0000 000111</a></span>
+      <span>
+        Emergency line{' '}
+        <a href={`tel:${tel(settings?.emergencyPhone ?? '')}`}>{settings?.emergencyPhone}</a>
+      </span>
     </div>
   </div>
   <div class="container">
@@ -31,7 +54,7 @@ const isActive = (href: string) =>
         <span class="brand-name">CMC Polyclinics<small>Family care network</small></span>
       </a>
       <div class="masthead-actions">
-        <a class="phone-link" href="tel:+000000000000">+00 0000 000000</a>
+        <a class="phone-link" href={`tel:${tel(settings?.phone ?? '')}`}>{settings?.phone}</a>
         <a class="btn btn--primary" href="/appointments">Book appointment</a>
         <button
           class="menu-toggle"

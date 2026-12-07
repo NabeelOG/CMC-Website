@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const doctors = (await getCollection('doctors')).sort((a, b) => a.data.order - b.data.order);
+const team = doctors.map((doctor) => ({
+  id: doctor.id,
+  ...doctor.data,
+  initials: doctor.data.name
+    .replace(/^Dr\.?\s*/i, '')
+    .split(/\s+/)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase(),
+}));
+---
+
+<BaseLayout title="Doctors & team" description="Meet the doctors and specialists at CMC Polyclinics - family medicine, paediatrics, women's health, dental and home care.">
+  <PageHero
+    eyebrow="Our team"
+    title="Doctors and specialists"
+    lede="The people behind your care - across family medicine, paediatrics, women's health, dental, home care and the laboratory."
+  />
+
+  <section class="section">
+    <div class="container">
+      {
+        team.length === 0 ? (
+          <p class="lede">
+            Profiles are being added. Check back soon, or book an appointment to meet the team.
+          </p>
+        ) : (
+          <div class="grid grid--3">
+            {team.map((member) => (
+              <article class="doctor-card">
+                {member.photo ? (
+                  <img
+                    class="doctor-photo"
+                    src={member.photo}
+                    alt={member.name}
+                    width="96"
+                    height="96"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="doctor-photo doctor-photo--initials" aria-hidden="true">{member.initials}</span>
+                )}
+                <h3>{member.name}</h3>
+                <p class="doctor-role">{member.role}</p>
+                {member.branch && <p class="doctor-branch">{member.branch}</p>}
+                {member.specialties.length > 0 && (
+                  <ul class="chip-row">
+                    {member.specialties.map((specialty) => (
+                      <li><span class="chip">{specialty}</span></li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
