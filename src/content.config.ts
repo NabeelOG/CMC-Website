@@ -13,4 +13,40 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const jobs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/jobs' }),
+  schema: z.object({
+    title: z.string(),
+    dept: z.string(),
+    type: z.string(),
+    place: z.string().default('All clinics'),
+    order: z.number().default(0),
+  }),
+});
+
+const branches = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/branches' }),
+  schema: z.object({
+    name: z.string(),
+    area: z.string(),
+    address: z.string().default(''),
+    phone: z.string().default(''),
+    hours: z.string().default(''),
+    note: z.string().optional(),
+    status: z.enum(['open', 'upcoming']).default('open'),
+    detail: z.string().optional(),
+    order: z.number().default(0),
+  }),
+});
+
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    points: z.array(z.string()).default([]),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { blog, jobs, branches, services };

@@ -1,8 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { services } from '../data/services';
+
+const services = (await getCollection('services'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((service) => ({ slug: service.id, ...service.data }));
 ---
 
 <BaseLayout title="Services" description="Family medicine, paediatrics, women's health, dental, diagnostics, home care and more at CMC Polyclinics.">

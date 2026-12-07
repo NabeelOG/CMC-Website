@@ -1,16 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 
-const jobs = [
-  { title: 'Family Physician', dept: 'Medical', type: 'Full-time', place: 'All clinics' },
-  { title: 'Paediatrician', dept: 'Medical', type: 'Full-time', place: 'Maliyekkappady' },
-  { title: 'Lab Technician', dept: 'Laboratory', type: 'Full-time', place: 'Kunnathery' },
-  { title: 'Dental Assistant', dept: 'Dental', type: 'Part-time', place: 'Maliyekkappady' },
-  { title: 'Home Care Nurse', dept: 'Home care', type: 'Full-time / shifts', place: 'Kangarappady' },
-  { title: 'Front Desk Coordinator', dept: 'Operations', type: 'Full-time', place: 'All clinics' },
-];
+const jobs = (await getCollection('jobs'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((job) => job.data);
 
 const perks = [
   'Fair pay with overtime paid, not hidden',

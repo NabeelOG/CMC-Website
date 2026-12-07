@@ -1,0 +1,64 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Blog post
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Date, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+      - { label: Author, name: author, widget: string, default: CMC Care Team }
+      - { label: Tags, name: tags, widget: list, required: false, default: [] }
+      - { label: Draft, name: draft, widget: boolean, default: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: jobs
+    label: Careers
+    label_singular: Job posting
+    folder: src/content/jobs
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Job title, name: title, widget: string }
+      - { label: Department, name: dept, widget: string }
+      - { label: Type, name: type, widget: select, options: [Full-time, Part-time, Contract, "Full-time / shifts"] }
+      - { label: Location, name: place, widget: string, default: All clinics }
+      - { label: Order, name: order, widget: number, default: 0, hint: Lower numbers appear first }
+
+  - name: branches
+    label: Branches
+    label_singular: Branch
+    folder: src/content/branches
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Area, name: area, widget: string }
+      - { label: Address, name: address, widget: string }
+      - { label: Phone, name: phone, widget: string }
+      - { label: Hours, name: hours, widget: string }
+      - { label: Note, name: note, widget: string, required: false, hint: e.g. "Basic healthcare · Home care · Dental" }
+      - { label: Status, name: status, widget: select, options: [open, upcoming], default: open }
+      - { label: Upcoming details, name: detail, widget: text, required: false, hint: Only used when status is upcoming }
+      - { label: Order, name: order, widget: number, default: 0 }
+
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: What we offer, name: points, widget: list, required: false }
+      - { label: Order, name: order, widget: number, default: 0 }

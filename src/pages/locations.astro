@@ -1,10 +1,21 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LocationCard from '../components/LocationCard.astro';
 import FutureClinicCard from '../components/FutureClinicCard.astro';
-import { branches, futureBranches } from '../data/locations';
+
+const branches = (await getCollection('branches', ({ data }) => data.status === 'open'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((branch) => branch.data);
+const futureBranches = (await getCollection('branches', ({ data }) => data.status === 'upcoming'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((branch) => ({
+    name: branch.data.name,
+    status: 'Opening soon',
+    detail: branch.data.detail ?? '',
+  }));
 ---
 
 <BaseLayout title="Locations" description="Find a CMC Polyclinics branch near you - addresses, hours and phone numbers, plus clinics opening soon.">

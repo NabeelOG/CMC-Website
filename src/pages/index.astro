@@ -6,8 +6,20 @@ import PostCard from '../components/PostCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import LocationCard from '../components/LocationCard.astro';
 import FutureClinicCard from '../components/FutureClinicCard.astro';
-import { services } from '../data/services';
-import { branches, futureBranches } from '../data/locations';
+
+const services = (await getCollection('services'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((service) => ({ slug: service.id, ...service.data }));
+const branches = (await getCollection('branches', ({ data }) => data.status === 'open'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((branch) => branch.data);
+const futureBranches = (await getCollection('branches', ({ data }) => data.status === 'upcoming'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((branch) => ({
+    name: branch.data.name,
+    status: 'Opening soon',
+    detail: branch.data.detail ?? '',
+  }));
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
