@@ -5,8 +5,9 @@ import CtaBand from '../components/CtaBand.astro';
 import PostCard from '../components/PostCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import LocationCard from '../components/LocationCard.astro';
+import FutureClinicCard from '../components/FutureClinicCard.astro';
 import { services } from '../data/services';
-import { branches } from '../data/locations';
+import { branches, futureBranches } from '../data/locations';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -23,7 +24,7 @@ const faqs = [
   },
   {
     q: 'Can you collect lab samples at home?',
-    a: 'Yes - home sample collection is available around all branches. Request it through the appointment form and pick "Lab sample collection".',
+    a: 'Yes - home sample collection is available around all our clinics. Request it through the appointment form and pick "Lab sample collection".',
   },
   {
     q: 'What should I bring to my visit?',
@@ -36,7 +37,7 @@ const faqs = [
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Neighbourhood care · Since 2012</p>
+        <p class="eyebrow">Neighbourhood care · Since 2024</p>
         <h1>Your family's health, looked after <span class="mark">close to home</span>.</h1>
         <p class="lede">
           CMC Polyclinics brings family medicine, paediatrics, women's health, dental,
@@ -58,13 +59,13 @@ const faqs = [
         <div class="hero-card hero-card--hours">
           <span class="pulse-dot" aria-hidden="true"></span>
           <p class="hero-card-label">Today's hours</p>
-          <p class="hero-card-big">8:00 – 22:00</p>
-          <p class="hero-card-small">Open now · Walk-ins until 21:00</p>
+          <p class="hero-card-big">9:00 – 22:00</p>
+          <p class="hero-card-small">24/7 at Maliyekkappady &amp; Kangarappady</p>
         </div>
         <div class="hero-card hero-card--stat">
-          <p class="hero-card-label">Branches</p>
-          <p class="hero-card-big">6</p>
-          <p class="hero-card-small">Across the city</p>
+          <p class="hero-card-label">Clinics</p>
+          <p class="hero-card-big">5</p>
+          <p class="hero-card-small">Four open · one opening soon</p>
         </div>
         <div class="hero-card hero-card--care">
           <p class="hero-card-label">Home care</p>
@@ -78,7 +79,7 @@ const faqs = [
   <section class="stat-band" aria-label="CMC Polyclinics at a glance">
     <div class="container stat-grid">
       <div><strong>25+</strong><span>Doctors & specialists</span></div>
-      <div><strong>6</strong><span>Neighbourhood branches</span></div>
+      <div><strong>5</strong><span>Neighbourhood clinics</span></div>
       <div><strong>15k+</strong><span>Families cared for</span></div>
       <div><strong>24h</strong><span>Lab report turnaround</span></div>
     </div>
@@ -138,12 +139,13 @@ const faqs = [
       <div class="section-head">
         <div>
           <p class="eyebrow">Find us</p>
-          <h2>Six branches, one standard of care</h2>
+          <h2>Five clinics, one standard of care</h2>
         </div>
         <a class="btn btn--ghost" href="/locations">All locations</a>
       </div>
       <div class="grid grid--3">
         {branches.map((branch) => <LocationCard branch={branch} />)}
+        {futureBranches.map((future) => <FutureClinicCard {...future} />)}
       </div>
     </div>
   </section>

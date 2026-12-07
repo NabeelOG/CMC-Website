@@ -24,4 +24,4 @@ Home care cannot replace an emergency room, X-rays or surgery. If you have chest
 
 Use the appointment form and choose **Home care visit**, or call any branch. We'll ask a few questions (address, condition, who is at home) and call you back with a time window and the expected cost before anyone sets out.
 
-Visits are available in the areas around all six branches, seven days a week.
+Visits are available in the areas around all five clinics, seven days a week.

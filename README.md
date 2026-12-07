@@ -67,7 +67,7 @@ It appears automatically at `/blog` and `/blog/<filename>`.
   Maps iframe.
 - **Photos**: the site uses CSS/SVG art panels on purpose. Swap in real photos
   when you have them.
-- Stats on the homepage (25+ doctors, 6 branches, 15k+ families) - update to real numbers.
+- Stats on the homepage (25+ doctors, 5 clinics, 15k+ families) - update to real numbers.
 
 ## Later features (already planned for)
 

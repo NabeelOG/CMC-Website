@@ -9,32 +9,44 @@ export interface Branch {
 
 export const branches: Branch[] = [
   {
-    name: 'CMC Health Avenue',
-    area: 'Central District',
-    address: '24 Health Avenue, Central District',
+    name: 'CMC Maliyekkappady',
+    area: 'Maliyekkappady',
+    address: 'Maliyekkappady',
     phone: '+00 0000 000000',
-    hours: 'Mon–Sat 8 AM–10 PM · Sun 9 AM–4 PM',
-    note: 'Walk-ins welcome · Full lab on site',
+    hours: 'Open 24 hours · 7 days',
+    note: 'Basic healthcare · Home care',
   },
   {
-    name: 'CMC Riverside',
-    area: 'Riverside',
-    address: '8 River Road, Riverside',
+    name: 'CMC Kunnathery',
+    area: 'Kunnathery',
+    address: 'Kunnathery',
     phone: '+00 0000 000001',
-    hours: 'Mon–Sat 8 AM–9 PM · Sun 9 AM–4 PM',
-    note: 'Walk-ins welcome · Dental & physio',
+    hours: 'Daily 9 AM–10 PM',
+    note: 'Basic healthcare · Home care',
   },
   {
-    name: 'CMC Garden Town',
-    area: 'Garden Town',
-    address: '112 Garden Town Main Road',
+    name: 'CMC Kangarappady',
+    area: 'Kangarappady',
+    address: 'Kangarappady',
     phone: '+00 0000 000002',
-    hours: 'Mon–Sat 9 AM–9 PM',
-    note: 'Home care hub · Sample collection',
+    hours: 'Open 24 hours · 7 days',
+    note: 'Basic healthcare · Home care · Dental',
+  },
+  {
+    name: 'CMC Naalammile',
+    area: 'Naalammile',
+    address: 'Naalammile',
+    phone: '+00 0000 000003',
+    hours: 'Daily 9 AM–10 PM',
+    note: 'Basic healthcare · Home care',
   },
 ];
 
 export const futureBranches = [
-  { name: 'CMC Lakeside', status: 'Opening 2027', detail: 'Family medicine, lab and pharmacy under one roof.' },
-  { name: 'CMC South Market', status: 'In planning', detail: 'A small evening-hours clinic focused on paediatrics.' },
+  {
+    name: 'CMC Vennala',
+    status: 'Opening soon',
+    detail:
+      'Our flagship clinic - top of the line care with basic healthcare, home care, dental, skin care and aesthetics, open 24 hours.',
+  },
 ];

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LocationCard from '../components/LocationCard.astro';
+import FutureClinicCard from '../components/FutureClinicCard.astro';
 import { branches, futureBranches } from '../data/locations';
 ---
 
@@ -10,7 +11,7 @@ import { branches, futureBranches } from '../data/locations';
   <PageHero
     eyebrow="Locations"
     title="Find your nearest CMC branch"
-    lede="Six neighbourhood clinics with extended hours, plus a home care team that covers the areas around each branch."
+    lede="Five neighbourhood clinics with extended hours, plus a home care team that covers the areas around each branch."
   />
 
   <section class="section">
@@ -33,13 +34,7 @@ import { branches, futureBranches } from '../data/locations';
         </div>
       </div>
       <div class="grid grid--2">
-        {futureBranches.map((future) => (
-          <article class="card">
-            <p class="chip" style="width: fit-content">{future.status}</p>
-            <h3>{future.name}</h3>
-            <p>{future.detail}</p>
-          </article>
-        ))}
+        {futureBranches.map((future) => <FutureClinicCard {...future} />)}
       </div>
     </div>
   </section>
