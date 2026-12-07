@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const groups = [
+  {
+    title: 'Appointments & visits',
+    items: [
+      { q: 'Do I need an appointment?', a: 'Walk-ins are welcome during clinic hours, but booked patients are seen first. Booking online or by phone usually means a shorter wait.' },
+      { q: 'How long will I wait?', a: 'Most booked visits start within 15 minutes. Walk-ins can wait longer at peak times (evenings and weekends).' },
+      { q: 'Can I see a specific doctor?', a: 'Yes - mention the doctor when you book. If they are not available, we will offer the next earliest slot or another doctor in the same speciality.' },
+      { q: 'Do you offer teleconsultations?', a: 'Yes, for follow-ups and simple consultations. Choose “Teleconsultation” in the appointment form and we will call you at the confirmed time.' },
+    ],
+  },
+  {
+    title: 'Insurance & payments',
+    items: [
+      { q: 'Which insurance plans do you accept?', a: 'Several local and national plans - see the Insurance page for the current list. Networks change, so confirm with your insurer or call us before visiting.' },
+      { q: 'What if my insurer is not on the list?', a: 'You can pay directly and claim reimbursement from your insurer. We provide an itemised bill and the documents you need.' },
+      { q: 'How are payments taken?', a: 'Cash, debit and credit cards at the desk. Corporate accounts are billed monthly.' },
+    ],
+  },
+  {
+    title: 'Home care',
+    items: [
+      { q: 'What can home care do?', a: 'Nursing visits, wound dressing, injections, physiotherapy and lab sample collection. It cannot replace an emergency room or imaging.' },
+      { q: 'Which areas do you cover?', a: 'The neighbourhoods around each branch, seven days a week. Send your address with the request and we will confirm coverage.' },
+      { q: 'How much does a home visit cost?', a: 'It depends on the service and distance. We tell you the expected cost before the visit - no surprises.' },
+    ],
+  },
+  {
+    title: 'Laboratory',
+    items: [
+      { q: 'Do I need fasting for blood tests?', a: 'For sugar and lipid tests, usually yes - 8 to 12 hours. We tell you in advance when you book. Water is fine.' },
+      { q: 'When will my report be ready?', a: 'Most routine tests are ready the same day or within 24 hours. Cultures take 48–72 hours and histopathology 5–7 working days.' },
+      { q: 'Can someone collect my sample at home?', a: 'Yes - request “Lab sample collection” in the appointment form or call any branch.' },
+    ],
+  },
+];
+
+const quick = [
+  { q: 'Is CMC an emergency facility?', a: 'We handle urgent care during clinic hours, but we are not a 24-hour emergency department. For chest pain, severe bleeding or breathing trouble, call the emergency line or go to the nearest hospital.' },
+  { q: 'Can I get my medical records?', a: 'Yes. Ask at the branch or email care@cmcpolyclinics.com with your ID details - we respond within a few working days.' },
+];
+---
+
+<BaseLayout title="FAQ" description="Frequently asked questions about visits, insurance, home care and lab services at CMC Polyclinics.">
+  <PageHero
+    eyebrow="FAQ"
+    title="Questions, answered"
+    lede="The things people ask us most - about visits, insurance, home care and the lab."
+  />
+
+  <section class="section">
+    <div class="container">
+      {groups.map((group) => (
+        <div class="faq-group">
+          <h2>{group.title}</h2>
+          <div class="faq">
+            {group.items.map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="faq-group">
+        <h2>Still unsure?</h2>
+        <div class="faq">
+          {quick.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Didn't find your answer?" text="Send us a message or call any branch - a human will help." />
+</BaseLayout>

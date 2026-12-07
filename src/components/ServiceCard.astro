@@ -1,0 +1,17 @@
+---
+interface Props {
+  index: number;
+  title: string;
+  summary: string;
+  slug: string;
+}
+
+const { index, title, summary, slug } = Astro.props;
+---
+
+<article class="service-card">
+  <span class="service-num">{String(index + 1).padStart(2, '0')}</span>
+  <h3><a href={`/services#${slug}`}>{title}</a></h3>
+  <p>{summary}</p>
+  <span class="more" aria-hidden="true">Learn more →</span>
+</article>

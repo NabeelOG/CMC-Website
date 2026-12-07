@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout title="Privacy, terms & medical disclaimer" description="Privacy policy, terms of use and medical disclaimer for the CMC Polyclinics website.">
+  <PageHero
+    eyebrow="Legal"
+    title="Privacy, terms & medical disclaimer"
+    lede="Short version: we collect little, we keep it safe, and nothing on this website is a substitute for a doctor."
+  />
+
+  <section class="section">
+    <div class="container prose">
+      <div class="legal-section" id="privacy">
+        <h2>Privacy</h2>
+        <p>
+          When you use our forms we collect what you type - name, phone number, email and
+          the details of your request - and use it only to handle that request. We do not
+          sell personal data.
+        </p>
+        <p>
+          Medical records are kept separately in our clinic systems under applicable
+          medical record rules. Website form submissions should not contain sensitive
+          medical details; please share those at the clinic instead.
+        </p>
+        <p>
+          To ask for a copy or deletion of what you sent us, email
+          <a href="mailto:care@cmcpolyclinics.com">care@cmcpolyclinics.com</a>.
+        </p>
+      </div>
+
+      <div class="legal-section" id="terms">
+        <h2>Terms of use</h2>
+        <p>
+          This website is provided for general information about CMC Polyclinics and its
+          services. Content may change without notice. You agree not to misuse the site,
+          attempt to disrupt it, or submit false requests through its forms.
+        </p>
+        <p>
+          Appointment requests submitted online are requests only - a booking exists
+          only after our team confirms it by phone or email.
+        </p>
+      </div>
+
+      <div class="legal-section" id="medical-disclaimer">
+        <h2>Medical disclaimer</h2>
+        <p>
+          Nothing on this website is medical advice, a diagnosis or a treatment plan.
+          Information here - including blog posts and any AI-assisted features - is
+          general guidance and may not apply to your situation.
+        </p>
+        <p>
+          Always consult a qualified clinician for your own care. In an emergency, call
+          our emergency line or go to the nearest hospital immediately.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

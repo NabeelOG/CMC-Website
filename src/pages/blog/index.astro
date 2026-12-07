@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="Blog" description="Health notes, clinic updates and practical advice from the CMC Polyclinics care team.">
+  <PageHero
+    eyebrow="Blog"
+    title="Notes from the clinic"
+    lede="Short, practical health writing from our doctors, nurses and lab team."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="post-list">
+        {posts.map((post) => (
+          <PostCard
+            title={post.data.title}
+            description={post.data.description}
+            date={post.data.date}
+            href={`/blog/${post.id}`}
+            tags={post.data.tags}
+            minutes={Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length / 200))}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

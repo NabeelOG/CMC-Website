@@ -1,0 +1,21 @@
+---
+import type { Branch } from '../data/locations';
+
+interface Props {
+  branch: Branch;
+}
+
+const { branch } = Astro.props;
+const tel = branch.phone.replace(/[^+\d]/g, '');
+---
+
+<article class="location-card">
+  <p class="area">{branch.area}</p>
+  <h3>{branch.name}</h3>
+  <address>{branch.address}</address>
+  <div class="hours">
+    <span><strong>Hours:</strong> {branch.hours}</span>
+    <span><strong>Phone:</strong> <a href={`tel:${tel}`}>{branch.phone}</a></span>
+    {branch.note && <span>{branch.note}</span>}
+  </div>
+</article>

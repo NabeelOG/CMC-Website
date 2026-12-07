@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const packages = [
+  {
+    name: 'Essential',
+    price: 'Ask for a quote',
+    text: 'Practical annual screening for small teams.',
+    items: ['Basic vitals and BMI', 'Complete blood count', 'Blood sugar and lipid profile', 'Urine examination', 'Doctor review'],
+    featured: false,
+  },
+  {
+    name: 'Complete',
+    price: 'Ask for a quote',
+    text: 'Our most popular package for growing companies.',
+    items: ['Everything in Essential', 'Liver and kidney function', 'ECG', 'Vision and dental screening', 'Vaccination review', 'Nutrition advice'],
+    featured: true,
+  },
+  {
+    name: 'Executive',
+    price: 'Ask for a quote',
+    text: 'A deeper look for leadership and high-risk roles.',
+    items: ['Everything in Complete', 'Thyroid and vitamin panel', 'Cardiac risk assessment', 'Physiotherapy screen', 'Personal consultation', 'Priority reports'],
+    featured: false,
+  },
+];
+
+const services = [
+  { title: 'Pre-employment medicals', text: 'Standard fitness certificates with fast turnaround for HR teams.' },
+  { title: 'On-site camps', text: 'We bring screening, vaccination drives and awareness sessions to your office.' },
+  { title: 'Occupational health', text: 'Hearing and vision checks, workplace injury follow-up and return-to-work plans.' },
+  { title: 'Corporate billing', text: 'Monthly consolidated invoices and direct billing for insured employees.' },
+];
+---
+
+<BaseLayout title="Corporate Health" description="Employee health checkups, on-site medical camps and occupational health for companies - CMC Polyclinics corporate plans.">
+  <PageHero
+    eyebrow="Corporate health"
+    title="Healthier teams, simpler HR"
+    lede="Annual checkups, on-site camps and direct billing for your employees - managed from one account at CMC Polyclinics."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Checkup packages</p>
+          <h2>Three levels of screening</h2>
+        </div>
+        <a class="btn btn--ghost" href="/contact">Ask for a quote</a>
+      </div>
+      <div class="grid grid--3">
+        {packages.map((pkg) => (
+          <article class={`package-card ${pkg.featured ? 'package-card--featured' : ''}`}>
+            {pkg.featured && <p class="chip" style="width: fit-content">Most popular</p>}
+            <h3>{pkg.name}</h3>
+            <p class="package-price">{pkg.price}</p>
+            <p>{pkg.text}</p>
+            <ul class="checklist">
+              {pkg.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <a class="btn btn--ghost" href="/contact" style="margin-top: auto">Enquire</a>
+          </article>
+        ))}
+      </div>
+      <p class="form-note">Package contents can be customised for your company's needs and budget. Prices depend on team size and tests included.</p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Beyond checkups</p>
+          <h2>What we handle for you</h2>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        {services.map((service) => (
+          <article class="card">
+            <h3>{service.title}</h3>
+            <p>{service.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Build a healthier workplace" text="Tell us your team size and budget - we'll put together a package and a schedule that fits." />
+</BaseLayout>

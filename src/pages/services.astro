@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+---
+
+<BaseLayout title="Services" description="Family medicine, paediatrics, women's health, dental, diagnostics, home care and more at CMC Polyclinics.">
+  <PageHero
+    eyebrow="Our services"
+    title="Everything a family needs, under one roof"
+    lede="Ten core services across six branches - and a home care team for when getting to the clinic is the hard part."
+  />
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Jump to</p>
+      <ul class="chip-row">
+        {services.map((service) => <li><a class="chip" href={`#${service.slug}`}>{service.title}</a></li>)}
+      </ul>
+
+      <div class="service-detail-list">
+        {services.map((service) => (
+          <article class="service-detail" id={service.slug}>
+            <h3>{service.title}</h3>
+            <p>{service.summary}</p>
+            <ul class="checklist checklist--plain">
+              {service.points.map((point) => <li>{point}</li>)}
+            </ul>
+            <a class="btn btn--ghost" href="/appointments">Book {service.title.toLowerCase()}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

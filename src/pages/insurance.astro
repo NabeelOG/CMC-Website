@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const partners = [
+  'National Health Plan',
+  'CareAssure',
+  'MediTrust',
+  'SunLife Health',
+  'Employer Health Plans',
+  'Corporate Accounts',
+];
+
+const steps = [
+  { title: 'Check your plan', text: 'Call us with your insurer and plan name, or check on the Insurance page before your visit.' },
+  { title: 'Bring your card', text: 'Your insurance card and ID are needed at the front desk. Without them we can only bill you directly.' },
+  { title: 'We verify eligibility', text: 'The desk confirms your coverage with the insurer - usually a few minutes.' },
+  { title: 'Pay only your share', text: 'Where the plan allows cashless treatment, you pay only the co-payment. Otherwise we give you an itemised bill to claim.' },
+];
+---
+
+<BaseLayout title="Health Insurance" description="Cashless visits and insurance claims support at CMC Polyclinics - list of accepted plans and how billing works.">
+  <PageHero
+    eyebrow="Insurance"
+    title="Using your health insurance at CMC"
+    lede="We work with several health plans for cashless and reimbursement visits. Here's how to make the desk visit quick."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Accepted plans</p>
+          <h2>Insurance partners</h2>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {partners.map((partner) => (
+          <article class="card">
+            <h3>{partner}</h3>
+            <p>Accepted at selected branches. Call us to confirm before you travel.</p>
+          </article>
+        ))}
+      </div>
+      <div class="notice mt-2">
+        <strong>Please confirm your plan first.</strong> Insurance networks change - we verify eligibility with your insurer at every visit. This page is not a guarantee of coverage.
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container split split--top">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>From card to bill</h2>
+        <ol class="steps">
+          {steps.map((step) => (
+            <li>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <div class="card">
+          <h3>For corporate partners</h3>
+          <p>Companies can set up direct billing for their teams, annual checkups and on-site camps.</p>
+          <a href="/corporate-health">See corporate health plans →</a>
+        </div>
+        <div class="card mt-2">
+          <h3>Questions about a claim?</h3>
+          <p>Email <a href="mailto:billing@cmcpolyclinics.com">billing@cmcpolyclinics.com</a> with your invoice number and insurer name, or call any branch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Planning a visit with insurance?" text="Book an appointment and bring your card - we'll verify your plan at the desk." />
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const minutes = Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length / 200));
+const dateLabel = new Intl.DateTimeFormat('en', { dateStyle: 'long' }).format(post.data.date);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <header class="article-header">
+      <div class="container">
+        <a class="back-link" href="/blog">← All posts</a>
+        <h1>{post.data.title}</h1>
+        <div class="article-meta">
+          <span>{dateLabel}</span>
+          <span>{minutes} min read</span>
+          <span>By {post.data.author}</span>
+          {post.data.tags.length > 0 && (
+            <span>{post.data.tags.map((tag) => <span class="chip">{tag}</span>)}</span>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <div class="section">
+      <div class="container">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <CtaBand />
+</BaseLayout>

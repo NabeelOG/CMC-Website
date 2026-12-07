@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const jobs = [
+  { title: 'Family Physician', dept: 'Medical', type: 'Full-time', place: 'All branches' },
+  { title: 'Paediatrician', dept: 'Medical', type: 'Full-time', place: 'Health Avenue' },
+  { title: 'Lab Technician', dept: 'Laboratory', type: 'Full-time', place: 'Riverside' },
+  { title: 'Dental Assistant', dept: 'Dental', type: 'Part-time', place: 'Health Avenue' },
+  { title: 'Home Care Nurse', dept: 'Home care', type: 'Full-time / shifts', place: 'Garden Town hub' },
+  { title: 'Front Desk Coordinator', dept: 'Operations', type: 'Full-time', place: 'All branches' },
+];
+
+const perks = [
+  'Fair pay with overtime paid, not hidden',
+  'Training budget for certifications',
+  'Health cover for you and your family',
+  'Rotas published two weeks ahead',
+];
+---
+
+<BaseLayout title="Careers" description="Work with CMC Polyclinics - open roles for doctors, nurses, lab technicians and front desk staff.">
+  <PageHero
+    eyebrow="Careers"
+    title="Do the medicine you trained for"
+    lede="We keep administration light, doctors supported and rotas humane. If that sounds like your kind of clinic, come meet us."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Open roles</p>
+          <h2>We're hiring</h2>
+        </div>
+      </div>
+      <div class="grid">
+        {jobs.map((job) => (
+          <article class="job-card">
+            <div>
+              <h3>{job.title}</h3>
+              <p>{job.dept} · {job.place}</p>
+            </div>
+            <div class="job-tags">
+              <span class="chip">{job.type}</span>
+              <a class="btn btn--ghost" href="mailto:careers@cmcpolyclinics.com">Apply</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="form-note">To apply, email your CV to <a href="mailto:careers@cmcpolyclinics.com">careers@cmcpolyclinics.com</a> quoting the role title.</p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Why CMC</p>
+        <h2>What we offer</h2>
+        <ul class="checklist">
+          {perks.map((perk) => <li>{perk}</li>)}
+        </ul>
+        <a class="btn btn--primary" href="mailto:careers@cmcpolyclinics.com">Send your CV</a>
+      </div>
+      <div class="art-panel art-panel--sand" aria-hidden="true">
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="110" cy="110" r="88" stroke="#0c3835" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="4 8" />
+          <circle cx="110" cy="86" r="24" stroke="#0c3835" stroke-width="6" />
+          <path d="M64 162c6-26 23-40 46-40s40 14 46 40" stroke="#0c3835" stroke-width="6" stroke-linecap="round" />
+          <path d="M148 62v28M134 76h28" stroke="#d95d39" stroke-width="7" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Not seeing your role?" text="Send us your CV anyway - we keep good applications on file and grow every year." />
+</BaseLayout>

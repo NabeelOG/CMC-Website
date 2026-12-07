@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LocationCard from '../components/LocationCard.astro';
+import { branches, futureBranches } from '../data/locations';
+---
+
+<BaseLayout title="Locations" description="Find a CMC Polyclinics branch near you - addresses, hours and phone numbers, plus clinics opening soon.">
+  <PageHero
+    eyebrow="Locations"
+    title="Find your nearest CMC branch"
+    lede="Six neighbourhood clinics with extended hours, plus a home care team that covers the areas around each branch."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        {branches.map((branch) => <LocationCard branch={branch} />)}
+      </div>
+      <div class="map-placeholder mt-2">
+        <p>Map embed goes here - drop in a Google Maps iframe for your main branch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="future">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Future clinics</p>
+          <h2>Growing carefully</h2>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        {futureBranches.map((future) => (
+          <article class="card">
+            <p class="chip" style="width: fit-content">{future.status}</p>
+            <h3>{future.name}</h3>
+            <p>{future.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Can't find a branch near you?" text="Tell us where you are - home care may still cover your area, and new locations are chosen from these requests." />
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+const nav = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Services', href: '/services' },
+  { name: 'Laboratory', href: '/laboratory' },
+  { name: 'Insurance', href: '/insurance' },
+  { name: 'Corporate Health', href: '/corporate-health' },
+  { name: 'Health.AI', href: '/health-ai' },
+  { name: 'Careers', href: '/careers' },
+  { name: 'Locations', href: '/locations' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Contact', href: '/contact' },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+---
+
+<header class="site-header">
+  <div class="topbar">
+    <div class="container">
+      <span>Mon–Sat 8:00 AM – 10:00 PM · Sun 9:00 AM – 4:00 PM</span>
+      <span>Emergency line <a href="tel:+000000000111">+00 0000 000111</a></span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="masthead">
+      <a class="brand" href="/" aria-label="CMC Polyclinics home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="14" fill="#0c3835"></rect>
+          <path d="M24 12v24M12 24h24" stroke="#faf5ec" stroke-width="7" stroke-linecap="round"></path>
+          <circle cx="37" cy="11" r="5" fill="#d95d39"></circle>
+        </svg>
+        <span class="brand-name">CMC Polyclinics<small>Family care network</small></span>
+      </a>
+      <div class="masthead-actions">
+        <a class="phone-link" href="tel:+000000000000">+00 0000 000000</a>
+        <a class="btn btn--primary" href="/appointments">Book appointment</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-menu-toggle
+        >
+          <span aria-hidden="true">☰</span> Menu
+        </button>
+      </div>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav-links">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const nav = document.querySelector('#primary-nav');
+
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('is-open') ?? false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout title="Contact" description="Contact CMC Polyclinics - phone numbers, email, branch hours and the contact form.">
+  <PageHero
+    eyebrow="Contact"
+    title="Talk to a human"
+    lede="Call us for anything urgent, or send the form below and the right team will get back to you - usually the same working day."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--4">
+        <article class="info-card">
+          <h3>Reception</h3>
+          <p><a href="tel:+000000000000">+00 0000 000000</a></p>
+          <p>Mon–Sat 8 AM–10 PM</p>
+        </article>
+        <article class="info-card">
+          <h3>Emergency line</h3>
+          <p><a href="tel:+000000000111">+00 0000 000111</a></p>
+          <p>24 hours · Chest pain, bleeding, breathing trouble</p>
+        </article>
+        <article class="info-card">
+          <h3>Email</h3>
+          <p><a href="mailto:care@cmcpolyclinics.com">care@cmcpolyclinics.com</a></p>
+          <p>Billing: <a href="mailto:billing@cmcpolyclinics.com">billing@cmcpolyclinics.com</a></p>
+        </article>
+        <article class="info-card">
+          <h3>Main branch</h3>
+          <p>24 Health Avenue, Central District</p>
+          <p>Walk-ins welcome</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container split split--top">
+      <div>
+        <p class="eyebrow">Send a message</p>
+        <h2>How can we help?</h2>
+        <p class="lede">For appointments, use the <a href="/appointments">appointment form</a> - it reaches the booking desk directly.</p>
+        <div class="notice notice--coral">
+          <strong>Not for emergencies.</strong> If someone is seriously unwell, call the emergency line or go to the nearest hospital.
+        </div>
+        <div class="card mt-2">
+          <h3>Hours</h3>
+          <table class="hours-table">
+            <tbody>
+              <tr><th>Mon – Sat</th><td>8:00 AM – 10:00 PM</td></tr>
+              <tr><th>Sunday</th><td>9:00 AM – 4:00 PM</td></tr>
+              <tr><th>Emergency line</th><td>24 hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <form class="form-card" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" />
+          </div>
+          <div class="field full">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" />
+          </div>
+          <div class="field full">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option>General question</option>
+              <option>Billing / insurance</option>
+              <option>Home care</option>
+              <option>Corporate health</option>
+              <option>Careers</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+        </div>
+        <div class="form-actions btn-row">
+          <button class="btn btn--primary" type="submit">Send message</button>
+        </div>
+        <p class="form-note">By sending this form you agree to be contacted about your enquiry. Don't include sensitive medical details here.</p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

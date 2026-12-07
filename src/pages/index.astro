@@ -1,0 +1,197 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PostCard from '../components/PostCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import LocationCard from '../components/LocationCard.astro';
+import { services } from '../data/services';
+import { branches } from '../data/locations';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const faqs = [
+  {
+    q: 'Do I need an appointment?',
+    a: 'Walk-ins are welcome, but booking ahead means less waiting. You can book online or call any branch.',
+  },
+  {
+    q: 'Which insurance plans do you accept?',
+    a: 'We work with several local and national health plans for cashless visits. Check the Insurance page for the current list, or call us to confirm your plan.',
+  },
+  {
+    q: 'Can you collect lab samples at home?',
+    a: 'Yes - home sample collection is available around all branches. Request it through the appointment form and pick "Lab sample collection".',
+  },
+  {
+    q: 'What should I bring to my visit?',
+    a: 'Your ID, any current medicines or previous reports, and your insurance card if you have one. For home care, have the doctor’s note ready if there is one.',
+  },
+];
+---
+
+<BaseLayout title="Family care, close to home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Neighbourhood care · Since 2012</p>
+        <h1>Your family's health, looked after <span class="mark">close to home</span>.</h1>
+        <p class="lede">
+          CMC Polyclinics brings family medicine, paediatrics, women's health, dental,
+          diagnostics and home care under one friendly roof - with evening hours and
+          walk-in visits.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/appointments">Book an appointment <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/services">Explore services</a>
+        </div>
+        <ul class="hero-points">
+          <li>Walk-ins welcome</li>
+          <li>Insurance accepted</li>
+          <li>Lab reports in 24h</li>
+        </ul>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <div class="hero-card hero-card--hours">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <p class="hero-card-label">Today's hours</p>
+          <p class="hero-card-big">8:00 – 22:00</p>
+          <p class="hero-card-small">Open now · Walk-ins until 21:00</p>
+        </div>
+        <div class="hero-card hero-card--stat">
+          <p class="hero-card-label">Branches</p>
+          <p class="hero-card-big">6</p>
+          <p class="hero-card-small">Across the city</p>
+        </div>
+        <div class="hero-card hero-card--care">
+          <p class="hero-card-label">Home care</p>
+          <p class="hero-card-big">We come to you</p>
+          <p class="hero-card-small">Nursing · Physio · Sample collection</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-band" aria-label="CMC Polyclinics at a glance">
+    <div class="container stat-grid">
+      <div><strong>25+</strong><span>Doctors & specialists</span></div>
+      <div><strong>6</strong><span>Neighbourhood branches</span></div>
+      <div><strong>15k+</strong><span>Families cared for</span></div>
+      <div><strong>24h</strong><span>Lab report turnaround</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What we do</p>
+          <h2>Care for every stage of life</h2>
+        </div>
+        <a class="btn btn--ghost" href="/services">All services</a>
+      </div>
+      <div class="grid grid--3">
+        {services.slice(0, 6).map((service, i) => (
+          <ServiceCard index={i} title={service.title} summary={service.summary} slug={service.slug} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Home care</p>
+        <h2>Care that comes to you</h2>
+        <p class="lede">
+          When travelling to the clinic is the hardest part of getting care, our team
+          comes to your home - the same nurses and physiotherapists you'd meet at the
+          branch.
+        </p>
+        <ul class="checklist">
+          <li>Home nursing and wound care</li>
+          <li>Physiotherapy at home</li>
+          <li>Lab sample collection</li>
+          <li>Post-hospital recovery support</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/services#home-care">Explore home care</a>
+          <a class="btn btn--ghost" href="/appointments">Request a visit</a>
+        </div>
+      </div>
+      <div class="art-panel" aria-hidden="true">
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="110" cy="110" r="88" stroke="#faf5ec" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="4 8" />
+          <path d="M52 108 110 58l58 50" stroke="#faf5ec" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M66 104v62h88v-62" stroke="#faf5ec" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M110 112v28M96 126h28" stroke="#faf5ec" stroke-width="8" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Find us</p>
+          <h2>Six branches, one standard of care</h2>
+        </div>
+        <a class="btn btn--ghost" href="/locations">All locations</a>
+      </div>
+      <div class="grid grid--3">
+        {branches.map((branch) => <LocationCard branch={branch} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">From the blog</p>
+          <h2>Notes from the clinic</h2>
+        </div>
+        <a class="btn btn--ghost" href="/blog">All posts</a>
+      </div>
+      <div class="post-list">
+        {posts.map((post) => (
+          <PostCard
+            title={post.data.title}
+            description={post.data.description}
+            date={post.data.date}
+            href={`/blog/${post.id}`}
+            tags={post.data.tags}
+            minutes={Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length / 200))}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--top">
+      <div>
+        <p class="eyebrow">Good to know</p>
+        <h2>Common questions</h2>
+        <p class="lede">
+          Short answers before you visit. There are more on the FAQ page.
+        </p>
+        <a class="btn btn--ghost" href="/faq">All FAQs</a>
+      </div>
+      <div class="faq">
+        {faqs.map(({ q, a }) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

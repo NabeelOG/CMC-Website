@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const panels = [
+  { title: 'Haematology', tests: 'Complete blood count, ESR, coagulation profile, blood grouping' },
+  { title: 'Biochemistry', tests: 'Liver and kidney function, lipid profile, blood sugar, HbA1c, electrolytes' },
+  { title: 'Hormones', tests: 'Thyroid profile, vitamin D and B12, fertility hormones' },
+  { title: 'Microbiology', tests: 'Urine culture, throat swab, stool examination, wound cultures' },
+  { title: 'Pathology', tests: 'Histopathology samples, cytology (referred where specialised)' },
+  { title: 'Serology', tests: 'Hepatitis, dengue, typhoid and other infection panels' },
+];
+
+const turnaround = [
+  ['Routine blood tests', 'Same day to 24 hours'],
+  ['Cultures', '48–72 hours'],
+  ['Histopathology', '5–7 working days'],
+  ['Home sample collection', 'Report by next evening'],
+];
+---
+
+<BaseLayout title="Laboratory" description="CMC Polyclinics in-house laboratory: blood tests, cultures, hormone panels and home sample collection with fast report turnaround.">
+  <PageHero
+    eyebrow="Diagnostics"
+    title="A laboratory you can walk into"
+    lede="Most tests are run in-house, so your doctor gets results fast - and you get them explained, not just printed."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What we test</p>
+          <h2>Panels and specialities</h2>
+        </div>
+        <a class="btn btn--ghost" href="/appointments">Book a test</a>
+      </div>
+      <div class="grid grid--3">
+        {panels.map((panel) => (
+          <article class="card">
+            <h3>{panel.title}</h3>
+            <p>{panel.tests}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">At home</p>
+        <h2>Sample collection at home</h2>
+        <p class="lede">For a fasting test, the easiest route is often a phlebotomist at your kitchen table before breakfast.</p>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Request a visit</h3>
+              <p>Use the appointment form and choose “Lab sample collection”, or call any branch.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Get a time window</h3>
+              <p>We confirm the slot and what you need to do (fasting, medicines, documents) by phone.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Sample collected</h3>
+              <p>A trained collector visits, labels the samples and transports them in a cold chain.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Report delivered</h3>
+              <p>Collect at the branch, or ask for it by email. A doctor can walk you through it.</p>
+            </div>
+          </li>
+        </ol>
+        <a class="btn btn--primary" href="/appointments">Request home collection</a>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Report turnaround</h3>
+          <table class="hours-table">
+            <tbody>
+              {turnaround.map(([test, time]) => (
+                <tr><th>{test}</th><td>{time}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="notice mt-2">
+          <strong>Before your test:</strong> ask us whether fasting is required, mention blood thinners and bring your insurance card and previous reports.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Need a test done?" text="Book a lab visit or home collection - results are usually ready within a day." />
+</BaseLayout>

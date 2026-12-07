@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  href: string;
+  tags?: string[];
+  minutes?: number;
+}
+
+const { title, description, date, href, tags = [], minutes } = Astro.props;
+const dateLabel = new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(date);
+const meta = [minutes ? `${minutes} min read` : null, tags.join(' · ')].filter(Boolean).join(' · ');
+---
+
+<a class="post-card" href={href}>
+  <time datetime={date.toISOString()}>{dateLabel}</time>
+  <div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    {meta && <p class="post-meta">{meta}</p>}
+  </div>
+</a>

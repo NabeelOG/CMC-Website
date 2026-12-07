@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const values = [
+  { title: 'Continuity', text: 'You see the same care team over time, so your history is not re-explained at every visit.' },
+  { title: 'Clarity', text: 'Plain-language explanations, written plans and lab reports you can actually understand.' },
+  { title: 'Respect', text: 'Private rooms, short waits and a team that listens before it prescribes.' },
+  { title: 'Community', text: 'Clinics in the neighbourhoods we serve, with hours that fit working families.' },
+];
+
+const promise = [
+  'A real doctor, not just a form at the front desk',
+  'Clear pricing before treatment wherever possible',
+  'Lab results explained by the person who ordered them',
+  'A follow-up plan you leave with, not a vague "come back if it gets worse"',
+];
+---
+
+<BaseLayout title="About CMC Polyclinics" description="A neighbourhood polyclinic network focused on family medicine, affordable diagnostics and home care.">
+  <PageHero
+    eyebrow="About us"
+    title="Neighbourhood medicine, built around your family"
+    lede="CMC Polyclinics started as one small clinic and grew into a network of branches - without losing the feeling of a local practice."
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>One clinic, then six</h2>
+        <p>
+          We opened with a single consulting room, one doctor and a laboratory that
+          took two days to return a blood test. Families kept coming back - not because
+          we were fancy, but because we explained things and picked up the phone.
+        </p>
+        <p>
+          Today CMC Polyclinics runs six neighbourhood branches and a home care team,
+          with family medicine, paediatrics, women's health, dental, physiotherapy and
+          an in-house laboratory. What has not changed is the model: one clinic that
+          knows your whole family, and specialists who talk to each other.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/appointments">Book a visit</a>
+          <a class="btn btn--ghost" href="/locations">Find a branch</a>
+        </div>
+      </div>
+      <div class="art-panel" aria-hidden="true">
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="110" cy="110" r="88" stroke="#faf5ec" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="4 8" />
+          <path d="M110 160s-48-28-48-62a24 24 0 0 1 48-10 24 24 0 0 1 48 10c0 34-48 62-48 62Z" stroke="#faf5ec" stroke-width="6" stroke-linejoin="round" />
+          <path d="M110 76v26M97 89h26" stroke="#faf5ec" stroke-width="7" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What guides us</p>
+          <h2>Our values</h2>
+        </div>
+      </div>
+      <div class="grid grid--4">
+        {values.map((value) => (
+          <article class="card">
+            <h3>{value.title}</h3>
+            <p>{value.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="art-panel art-panel--sand" aria-hidden="true">
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="110" cy="110" r="88" stroke="#0c3835" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="4 8" />
+          <rect x="62" y="92" width="96" height="74" rx="12" stroke="#0c3835" stroke-width="6" />
+          <path d="M110 74v96M86 110h48" stroke="#0c3835" stroke-width="8" stroke-linecap="round" />
+          <path d="M62 118h96" stroke="#0c3835" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow">Our promise</p>
+        <h2>What every visit should feel like</h2>
+        <ul class="checklist">
+          {promise.map((item) => <li>{item}</li>)}
+        </ul>
+        <a class="btn btn--ghost" href="/contact">Talk to us</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
